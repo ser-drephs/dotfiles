@@ -1,0 +1,29 @@
+keybinding:
+    universal:
+        extrasMenu: '<f1>'
+gui:
+    mouseEvents: false
+    skipDiscardChangeWarning: true
+    showCommandLog: false
+    autoFetch: false
+    skipRewordInEditorWarning: true
+    theme:
+        selectedLineBgColor:
+            - '#363636'
+    nerdFontsVersion: "3"
+promptToReturnFromSubprocess: false
+notARepository: 'skip'
+git:
+  commit:
+    autoWrapWidth: 120
+  merging:
+    manualCommit: true
+customCommands:
+    - key: '<f6>'
+      command: 'echo Unstaged: {{.SelectedFile.HasUnstagedChanges}}, Tracked: {{.SelectedFile.Tracked}}, Type: {{.SelectedFile.Type}}'
+      context: 'files'
+      description: 'Debug some properties'
+    - key: '<f7>'
+      command: 'git prune-flow'
+      context: 'localBranches'
+      description: 'prune stale branches (develop)'

@@ -1,0 +1,46 @@
+[mergetool]
+    prompt = false
+[difftool]
+    prompt = false
+[http]
+    sslVerify = true
+[core]
+    editor = nvim
+[fetch]
+    prune = true
+[pull]
+    rebase = true
+[diff]
+    tool = nvimdiff
+[difftool "nvimdiff"]
+    cmd = nvim -d $LOCAL $REMOTE
+[merge]
+    tool = nvimdiff
+[mergetool "nvimdiff"]
+    cmd = nvim -d $MERGED
+[push]
+    autoSetupRemote=true
+[alias]
+    # List
+    alias = "config --get-regexp ^alias\\."
+    # List branches
+    ls = "branch --format \"%(refname:short)\" --list"
+    # Logs
+    logs = "!git --no-pager log --oneline"
+    # Prune
+    prune-stale = "!git branch --merged develop | grep -v -E '\\sdevelop' | xargs git branch -d"
+    prune-flow = "!git branch --merged develop | grep -v -E '\\sdevelop|\\stest|\\sstaging|\\smaster' | xargs git branch -d"
+    prune-stale-master = "!git branch --merged master | grep -v -E '\\smaster' | xargs git branch -d"
+    # Merge
+    p = "pull"
+    f = "fetch --prune"
+    d = "difftool"
+    m = "mergetool"
+    discard = "!git checkout ."
+    cp = "cherry-pick"
+    # Create upstream branch for current branch
+    publish = "!git push --set-upstream origin `git rev-parse --abbrev-ref HEAD`"
+    # Commit
+    cm = "commit"
+    promote = "log --pretty=%s origin/test..origin/develop"
+    push= "!git push --force-with-lease $@"

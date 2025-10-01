@@ -1,0 +1,18 @@
+reporting: "off"
+gui:
+  showIcons: true
+  mouseEvents: false
+  returnImmediately: true
+  wrapMainPanel: false
+keybindings:
+  nextTab: '0'
+  prevTab: '9'
+customCommands:
+  images:
+  - name: start instance
+    attach: false
+    command: docker run {{ .Image.ID }}
+  - name: start instance (bash)
+    attach: true
+    command: docker run -it --entrypoint /bin/bash {{ .Image.ID }}
+    serviceNames: []
